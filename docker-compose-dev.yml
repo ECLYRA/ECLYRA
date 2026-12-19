@@ -1,0 +1,61 @@
+name: eclyra-stack
+
+volumes:
+  eclyra_opencode:
+
+services:
+
+  eclyra:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      network: host
+    container_name: eclyra
+    user: "0:0"
+    network_mode: "host"
+
+    # GPU support (Compose v2 compatible)
+    gpus: all
+
+    environment:
+      - DM_MODE=default
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+    ports:
+      - "9222:9222"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ~/.kube:/root/.kube:ro
+
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+
+    restart: unless-stopped
+
+  opencode:
+    build:
+      context: .
+      dockerfile: Dockerfile.opencode
+      network: host
+    container_name: opencode
+    stdin_open: true     # équivalent -it
+    tty: true
+    restart: unless-stopped
+
+    env_file:
+      - ./.opencode.env
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./eclyra-settings:/root/.config/opencode/:rw
+      - ./eclyra-settings:/root/.local/share/opencode/:rw
+      - ./reports:/root/.local/share/opencode/reports/:rw
+      - ./sessions:/root/.local/share/opencode/sessions/:rw
+      - ./workflows:/opt/eclyra/mcp/server/src/tools/workflows/:rw
+
+    environment:
+      - TERM=xterm-256color
+      - LANG=C.UTF-8

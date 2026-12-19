@@ -1,0 +1,66 @@
+name: Tests
+
+# Runs on every push and PR, in EVERY repo (no repo guard): the MCP server suite
+# (storage, findings push, attack paths, privacy filter, port scan, allowlist)
+# and the Terminal Explorer (local data adapter + renderer helpers).
+# GitHub-hosted runner; no secret, read-only token.
+
+on:
+  push:
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+  pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: pytest regression gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4.2.2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5.3.0
+        with:
+          python-version: '3.11'
+
+      - name: Install the MCP server dependencies
+        run: python -m pip install --upgrade pip pytest -r mcp/requirements.txt
+
+      - name: MCP server tests
+        working-directory: mcp
+        env:
+          DM_PERF_SLACK: "2"   # hosted CI runners are ~2x slower than the dev boxes the perf gates were calibrated on
+        run: python -m pytest tests -q
+
+      - name: Terminal Explorer data adapter tests
+        working-directory: conf/plugins/eclyra-explorer
+        run: python -m pytest test_eclyra_explore.py -q
+
+  explorer-core:
+    name: Terminal Explorer core (bun)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4.2.2
+
+      - name: Run the core tests in the pinned bun image
+        working-directory: conf/plugins/eclyra-explorer
+        run: docker run --rm -v "$PWD":/w:ro -w /w oven/bun:1.4.4@sha256:1d22548f177f4ff38e0c15baa3c2c46c6c2060ba2d1bc573bb4720b407548f1d bun test core.test.ts
+
+  installer:
+    name: install.sh re-install warning
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4.2.2
+
+      - name: Re-install asks before deleting user data
+        run: bash tools/install-tests/test-reinstall-warning.sh

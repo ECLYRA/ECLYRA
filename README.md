@@ -6,7 +6,7 @@
 
 ### Open-source autonomous AI penetration testing on your own infrastructure
 
-[![Code: AGPL-3.0](https://img.shields.io/badge/code-AGPL--3.0-0A2472)](LICENSE) [![Runs on: local LLM](https://img.shields.io/badge/runs%20on-local%20LLM-2667FF)](#quick-start) [![Docs](https://img.shields.io/badge/docs-docs.eclyra.dev-2667FF)](https://docs.eclyra.dev) [![Demo](https://img.shields.io/badge/demo-demo.eclyra.dev-2667FF)](https://demo.eclyra.dev) [![Website](https://img.shields.io/badge/site-eclyra.dev-0A2472)](https://eclyra.dev)
+[![Code: AGPL-3.0](https://img.shields.io/badge/code-AGPL--3.0-0A2472)](LICENSE) [![Runs on: local LLM](https://img.shields.io/badge/runs%20on-local%20LLM-2667FF)](#quick-start) [![Docs](https://img.shields.io/badge/docs-docs.eclyra.dev-2667FF)](https://docs.eclyra.dev) [![Demo](https://img.shields.io/badge/demo-demo.eclyra.dev-2667FF)](https://demo.eclyra.dev) [![Website](https://img.shields.io/badge/site-eclyra.dev-0A2472)](https://eclyra.dev) [![$ECLYRA CA](https://img.shields.io/badge/%24ECLYRA%20CA-coming%20soon-2667FF)](https://eclyra.dev/token)
 
 [**Website**](https://eclyra.dev) · [**Quick Start**](#quick-start) · [**Docs**](https://docs.eclyra.dev) · [**Demo**](https://demo.eclyra.dev) · [**Full Documentation**](docs/full.md)
 

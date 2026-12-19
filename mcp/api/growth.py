@@ -46,7 +46,7 @@ import sys
 import datetime
 from typing import Any, Dict, List, Optional
 
-REPO_URL = "https://github.com/ECLYRA/eclyra"
+REPO_URL = "https://github.com/ECLYRA/ECLYRA"
 
 # --- allow-lists -----------------------------------------------------------
 # Value events prove real delivered value and can trigger the CTA.

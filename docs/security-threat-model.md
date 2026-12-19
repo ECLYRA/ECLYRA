@@ -100,7 +100,7 @@ Frontière de **minimisation des données** entre le modèle et l'exécution (`m
 
 #### Politique : dégrader, ne pas refuser
 
-Élargir le périmètre par défaut à `URL`/`DOMAIN`/`PATH` (issue #40) a eu un effet de bord majeur : **presque toute** commande de pentest porte désormais un placeholder, donc chaque règle d'exfiltration se déclenchait sur du travail légitime. Un gateway qui refuse devient un bloqueur de campagne — 9 commandes sur 15 étaient rejetées, et une URL contenant `?` ne pouvait plus être réhydratée du tout, le garde-fou anti-injection rejetant le métacaractère ([PR #42](https://github.com/ECLYRA/eclyra/pull/42)).
+Élargir le périmètre par défaut à `URL`/`DOMAIN`/`PATH` (issue #40) a eu un effet de bord majeur : **presque toute** commande de pentest porte désormais un placeholder, donc chaque règle d'exfiltration se déclenchait sur du travail légitime. Un gateway qui refuse devient un bloqueur de campagne — 9 commandes sur 15 étaient rejetées, et une URL contenant `?` ne pouvait plus être réhydratée du tout, le garde-fou anti-injection rejetant le métacaractère ([PR #42](https://github.com/ECLYRA/ECLYRA/pull/42)).
 
 Ce n'est jamais le blocage qui protégeait l'opérateur. Deux choses le font :
 

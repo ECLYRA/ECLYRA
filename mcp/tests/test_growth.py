@@ -199,7 +199,7 @@ def test_unknown_funnel_rejected(gdir):
 # 8. render / emit -----------------------------------------------------------
 def test_render_points_to_community_repo(gdir):
     txt = growth.render_cta()
-    assert "github.com/ECLYRA/eclyra" in txt
+    assert "github.com/ECLYRA/ECLYRA" in txt
     assert "ECLYRA_DISABLE_GROWTH_CTA" in txt  # opt-out is advertised
     assert len(txt.strip()) > 0
 

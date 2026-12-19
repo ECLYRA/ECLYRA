@@ -30,7 +30,7 @@
 ## Quick Start
 
 ```bash
-git clone https://github.com/ECLYRA/eclyra.git
+git clone https://github.com/ECLYRA/ECLYRA.git
 cd Eclyra
 ./install.sh
 ```

@@ -34,7 +34,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } fr
 import { join } from "node:path"
 import { homedir } from "node:os"
 
-const REPO_URL = "https://github.com/ECLYRA/eclyra"
+const REPO_URL = "https://github.com/ECLYRA/ECLYRA"
 const OFF = new Set(["", "0", "false", "no", "off", "none"])
 
 function flag(name: string): boolean {

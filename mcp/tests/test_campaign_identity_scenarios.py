@@ -7,7 +7,7 @@ adds it too, under the literal read from that file; when the plugin is not shipp
 carry nothing, as they did in production. The OpenCode store is a SQLite file with OpenCode's ``session`` columns,
 in the data dir layout of the container (``opencode.db``, historical ``opencode-dev.db``).
 
-Scenarios (report ~/dm-minimal/reviews/W15-campaign-identification.md): S1 one store / one campaign, S2 two successive
+Scenarios (report ~/lyra-minimal/reviews/W15-campaign-identification.md): S1 one store / one campaign, S2 two successive
 campaigns, S3 two concurrent campaigns, S4 several stores, S5 historical opencode-dev.db + current opencode.db,
 S6 several root sessions of one TUI, S7 nested sub-agents, S8 ``-s`` resume (another day), S9 MCP restart, S10 store
 temporarily unavailable, S11 context absent / ambiguous / malformed, S12 no mixing of findings, reports, finalisation.

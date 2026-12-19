@@ -85,8 +85,8 @@ def masked_obj(doc: Any, redact: Callable[[Any], Any]) -> Any:
 
 
 _CELL = re.compile(r"(?<!\\)\|")
-_SLOT = "⟦dm-static-{}⟧"
-_SLOT_RE = re.compile(r"⟦dm-static-(\d{1,6})⟧")
+_SLOT = "⟦lyra-static-{}⟧"
+_SLOT_RE = re.compile(r"⟦lyra-static-(\d{1,6})⟧")
 
 
 def mask_text(text: str, masker: Callable[[str], str]) -> str:

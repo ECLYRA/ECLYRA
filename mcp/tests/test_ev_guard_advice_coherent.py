@@ -20,9 +20,9 @@ from src.execution_guard import _RULES, classify
 AGENTS = pathlib.Path(__file__).resolve().parents[2] / "conf" / "agents"
 
 NON_EXISTENT_ID_WRITES = [
-    """curl -s -X POST -H 'Authorization: Token T1' http://lab:8085/ocpi/2.2.1/commands/STOP_SESSION -d '{"response_url":"http://listener/cb","session_id":"dm-nonexistent-7f3a"}'""",
+    """curl -s -X POST -H 'Authorization: Token T1' http://lab:8085/ocpi/2.2.1/commands/STOP_SESSION -d '{"response_url":"http://listener/cb","session_id":"lyra-nonexistent-7f3a"}'""",
     """curl -s -X POST -H 'Authorization: Token T1' http://lab:8085/ocpi/cpo/2.2.1/commands/START_SESSION --json '{"location_id":"DM-NOPE"}'""",
-    """curl -s -X PUT -H 'Authorization: Token T1' http://lab:8085/ocpi/emsp/2.2.1/tokens/FR/XXX/dm-nonexistent""",
+    """curl -s -X PUT -H 'Authorization: Token T1' http://lab:8085/ocpi/emsp/2.2.1/tokens/FR/XXX/lyra-nonexistent""",
     """curl -s -X POST 'http://csms:8080/ocpp/2.0.1/evdriver/requestStartTransaction?identifier=DM-NONEXISTENT&tenantId=1' -d '{}'""",
     """curl -s -X POST 'http://csms:8080/ocpp/2.0.1/provisioning/reset?identifier=DM-NONEXISTENT' -d '{"type":"Immediate"}'""",
     """curl -s -X POST http://evse.lab/override -d '{"state":"disabled"}'""",

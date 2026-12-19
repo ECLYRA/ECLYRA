@@ -745,8 +745,8 @@ def ebios_view(paths_doc: Any, vulns: Any, context: Any = None, scope: Any = Non
     return {"schema_version": SCHEMA_VERSION,
             "method": "EBIOS Risk Manager (ANSSI) - technical input for workshop 4", "source": EBIOS_SOURCE,
             "scales": {"likelihood": V_LABELS, "probability_of_success": PR_LABELS, "technical_difficulty": DIF_LABELS,
-                       "gravity": G_LABELS, "grid": GRID, "feasibility_DM_FEAS_1": FEAS_LABELS,
-                       "feasibility_to_difficulty_bound_DM_DIF_1": FEAS_TO_DIF, "criteria": CRITERIA_LABELS},
+                       "gravity": G_LABELS, "grid": GRID, "feasibility_LYRA_FEAS_1": FEAS_LABELS,
+                       "feasibility_to_difficulty_bound_LYRA_DIF_1": FEAS_TO_DIF, "criteria": CRITERIA_LABELS},
             "candidate_paths": candidates, "single_step_paths": single, "unlinked_vulnerabilities": unlinked,
             "feasibility_distribution": fdist,
             # additive: the DM-FEAS-1 level of EVERY live finding, on a path or not

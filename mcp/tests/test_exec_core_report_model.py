@@ -96,7 +96,7 @@ def strip_edition_specific(model):
 
 
 def _section_md(md, sid):
-    m = re.search(rf"<!-- dm-section: {sid.replace('_', '-')} -->\n(.*?)(?=\n<!-- dm-section: |\Z)", md, re.S)
+    m = re.search(rf"<!-- lyra-section: {sid.replace('_', '-')} -->\n(.*?)(?=\n<!-- lyra-section: |\Z)", md, re.S)
     assert m, sid
     return m.group(1)
 
@@ -301,7 +301,7 @@ def test_markdown_numbers_equal_the_model():
 
 def test_markdown_section_markers_and_internal_links():
     md = RMD.render(_model())
-    assert re.findall(r"<!-- dm-section: ([a-z-]+) -->\n## ", md) == [x.replace("_", "-") for x in RM.SECTION_IDS]
+    assert re.findall(r"<!-- lyra-section: ([a-z-]+) -->\n## ", md) == [x.replace("_", "-") for x in RM.SECTION_IDS]
     links, anchors = set(RMD.internal_links(md)), set(RMD.anchors(md))
     assert links and links <= anchors, links - anchors
     for fid in ("vuln_sqli", "vuln_xss", "vuln_nosev"):

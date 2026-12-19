@@ -151,12 +151,12 @@ esac
 privacy_plugin_gate() {
   local why rc=0 pure=0 a
   for a in "$@"; do case "$a" in --pure|--pure=true|--pure=1) pure=1;; esac; done
-  why="$("${DC[@]}" exec -T -e "DM_LAUNCH_PURE=${pure}" "$SERVICE" bash -c '
+  why="$("${DC[@]}" exec -T -e "LYRA_LAUNCH_PURE=${pure}" "$SERVICE" bash -c '
     off() { case "$(printf %s "$1" | tr "[:upper:]" "[:lower:]")" in 0|false|no|off) return 0;; esac; return 1; }
     off "${ECLYRA_PRIVACY:-1}" && exit 0
     off "${ECLYRA_PROMPT_TOKENIZE:-1}" && exit 0
     plugin=/opt/eclyra/plugins/eclyra-privacy.ts
-    [ "${DM_LAUNCH_PURE:-0}" = 1 ] && { echo "the --pure option makes OpenCode run without any plugin"; exit 3; }
+    [ "${LYRA_LAUNCH_PURE:-0}" = 1 ] && { echo "the --pure option makes OpenCode run without any plugin"; exit 3; }
     case "${OPENCODE_PURE:-}" in
       1|[Tt][Rr][Uu][Ee]|yes|on|y) echo "OPENCODE_PURE is set in the container: OpenCode would run without any plugin"; exit 3;; esac
     [ -r "$plugin" ] || { echo "the privacy plugin file is missing or unreadable in this container ($plugin)"; exit 3; }
@@ -209,19 +209,19 @@ else
   # by apply-settings.sh. opencode refuses it with "OpenCode's free tier can only
   # be used from within OpenCode", which reads as a cryptic failure. Detect that
   # model up front and say what to configure instead.
-  _dm_model="$("${DC[@]}" exec -T "$SERVICE" python3 -c 'import json,os
+  _lyra_model="$("${DC[@]}" exec -T "$SERVICE" python3 -c 'import json,os
 p="/root/.config/opencode/opencode.json"
 if not os.path.exists(p): p=os.path.expanduser("~/.config/opencode/opencode.json")
 try:
     print(json.load(open(p)).get("model",""))
 except Exception:
     print("")' 2>/dev/null | tr -d "[:space:]")"
-  case "$_dm_model" in
+  case "$_lyra_model" in
     opencode/*)
       {
         echo ""
         echo "❌ No LLM provider is configured, so Eclyra fell back to opencode's free"
-        echo "   tier (model: ${_dm_model}). That tier CANNOT run head-less: opencode refuses"
+        echo "   tier (model: ${_lyra_model}). That tier CANNOT run head-less: opencode refuses"
         echo "   it with \"OpenCode's free tier can only be used from within OpenCode\"."
         echo ""
         echo "   Configure a real model, then re-run your campaign:"

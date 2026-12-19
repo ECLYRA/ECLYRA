@@ -18,7 +18,7 @@ services:
     gpus: all
 
     environment:
-      - DM_MODE=default
+      - LYRA_MODE=default
       - NVIDIA_VISIBLE_DEVICES=all
       - NVIDIA_DRIVER_CAPABILITIES=compute,utility
 

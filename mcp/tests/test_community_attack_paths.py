@@ -267,7 +267,7 @@ def test_enabled_by_of_any_shape_never_loses_the_finding(value, expected):
     assert srv._enabled_by_refs(value) == expected
 
 
-@pytest.mark.parametrize("flag", ["DM_LEGACY_DERIVED_PROOF", "DM_FINALIZE_CHAINS_AS_PATHS", "DM_TOOL_PROVENANCE"])
+@pytest.mark.parametrize("flag", ["LYRA_LEGACY_DERIVED_PROOF", "LYRA_FINALIZE_CHAINS_AS_PATHS", "LYRA_TOOL_PROVENANCE"])
 def test_proof_rollback_flags_cannot_be_enabled(monkeypatch, flag):
     from api import feature_flags
     monkeypatch.setenv(flag, "1")

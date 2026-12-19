@@ -65,7 +65,7 @@ jobs:
         run: df -h /; docker images; docker system df
       - name: Start the container
         run: |
-          docker run -d --name eclyra -e DM_MODE=default eclyra/eclyra:test
+          docker run -d --name eclyra -e LYRA_MODE=default eclyra/eclyra:test
           sleep 15
           docker logs eclyra 2>&1 | tail -30
           test "$(docker inspect -f '{{.State.Running}}' eclyra)" = true

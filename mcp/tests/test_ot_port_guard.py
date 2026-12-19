@@ -452,10 +452,10 @@ def _best(fn, arg, runs=3):
         best = min(best, time.perf_counter() - t)
     return best
 
-# DM_PERF_SLACK (CI sets 2 for slower hosted runners; unset locally = 1): keep the local gate tight while
+# LYRA_PERF_SLACK (CI sets 2 for slower hosted runners; unset locally = 1): keep the local gate tight while
 # tolerating hosted-runner variance. Single-rule linear-time budget on 50 KB (classify timing is pinned in
 # test_guard_it_no_false_positive); the intent is linear time, not an absolute SLA.
-_RULE_BUDGET = 0.2 * float(os.environ.get("DM_PERF_SLACK", "1") or 1)
+_RULE_BUDGET = 0.2 * float(os.environ.get("LYRA_PERF_SLACK", "1") or 1)
 
 
 @pytest.mark.parametrize("name", sorted(ADVERSARIAL))

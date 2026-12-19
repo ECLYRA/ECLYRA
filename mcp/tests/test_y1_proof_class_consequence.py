@@ -157,7 +157,7 @@ def srv(monkeypatch, tmp_path):
     monkeypatch.setattr(js, "CAMPAIGNS_DIR", tmp_path / "campaigns")
     monkeypatch.setattr(js, "VULNERABILITIES_DIR", tmp_path / "vulnerabilities")
     monkeypatch.setattr(js, "INFRASTRUCTURE_DIR", tmp_path / "infrastructure", raising=False)
-    monkeypatch.delenv("DM_TOOL_PROVENANCE", raising=False)
+    monkeypatch.delenv("LYRA_TOOL_PROVENANCE", raising=False)
     monkeypatch.delenv(pc.ENV_VAR, raising=False)
     tp.Store.forget()
     from src import server as s
@@ -210,7 +210,7 @@ def test_the_exact_request_the_finding_designates_demonstrates_it_when_cited(srv
     """AN-05: the designated request answering 2xx is not, by itself, the effect (a plain GET of the login page is
     2xx too); the finding must cite the operation (OP_REF) that IS its designated request."""
     import re
-    monkeypatch.setenv("DM_AGENT_EVIDENCE_TAGGING", "1")
+    monkeypatch.setenv("LYRA_AGENT_EVIDENCE_TAGGING", "1")
     run_cmd(srv, monkeypatch, "curl -si http://10.9.0.1/", "HTTP/1.1 200 OK\r\n\r\nhome")
     op = re.search(r"op_[0-9a-f]{16}", run_cmd(srv, monkeypatch, "curl -si 'http://10.9.0.1/api/users/export?id=1%20OR%201=1'",
                    "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\r\n[{\"u\":\"admin\"}]")).group(0)
@@ -242,7 +242,7 @@ def test_a_plain_2xx_of_the_designated_request_never_demonstrates_a_consequence(
 def test_an_op_ref_of_another_host_port_never_demonstrates_a_consequence(srv, monkeypatch):
     """AN-04 (audit E-01 / Q07): the cited operation is a health check of another host:port."""
     import re
-    monkeypatch.setenv("DM_AGENT_EVIDENCE_TAGGING", "1")
+    monkeypatch.setenv("LYRA_AGENT_EVIDENCE_TAGGING", "1")
     op = re.search(r"op_[0-9a-f]{16}", run_cmd(srv, monkeypatch, "curl -si http://10.9.0.77:8080/health",
                                                "HTTP/1.1 200 OK\r\n\r\nok")).group(0)
     v = stored(push(srv, title="SQLi dumps users", endpoint="http://10.9.0.1/api/users/export",
@@ -261,7 +261,7 @@ def test_the_designated_request_refused_shows_no_effect(srv, monkeypatch):
 
 
 def test_an_op_ref_cited_links_the_operation_and_its_own_outcome(srv, monkeypatch):
-    monkeypatch.setenv("DM_AGENT_EVIDENCE_TAGGING", "1")
+    monkeypatch.setenv("LYRA_AGENT_EVIDENCE_TAGGING", "1")
     import re
     home = re.search(r"op_[0-9a-f]{16}", run_cmd(srv, monkeypatch, "curl -si http://10.9.0.1/", "HTTP/1.1 200 OK\r\n\r\nh")).group(0)
     run_cmd(srv, monkeypatch, "curl -si http://10.9.0.1/x", "HTTP/1.1 200 OK\r\n\r\nx")

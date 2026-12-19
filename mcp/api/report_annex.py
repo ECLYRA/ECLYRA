@@ -35,7 +35,7 @@ TREATMENT_PLAN_PLAIN = ("Start at the top: each action lists the findings it add
 def section_marker(section_id: str) -> str:
     """Stable section id on the line before a ``## `` heading (an HTML comment: invisible in a Markdown viewer). Readers
     group sections by this id, never by the heading text (headings may be renamed; old reports have no marker)."""
-    return f"<!-- dm-section: {section_id} -->"
+    return f"<!-- lyra-section: {section_id} -->"
 
 SEV_ORDER = {"critical": 4, "high": 3, "medium": 2, "low": 1, "info": 0, "none": -1}
 ZONE_ORDER = ["internet", "edge", "app", "data", "internal", "unknown"]

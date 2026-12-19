@@ -126,7 +126,7 @@ def gpu_state() -> dict:
     Written to /run/eclyra-gpu.env because an `export` in the entrypoint does
     not reach the sibling processes the MCP starts through `docker exec`.
     """
-    state = {"DM_GPU": "0", "DM_GPU_VENDOR": "unknown", "DM_HASHCAT_OPTS": ""}
+    state = {"LYRA_GPU": "0", "LYRA_GPU_VENDOR": "unknown", "LYRA_HASHCAT_OPTS": ""}
     try:
         with open("/run/eclyra-gpu.env") as fh:
             for line in fh:
@@ -153,15 +153,15 @@ def adapt_command(command: str, gpu: Optional[dict] = None) -> tuple[str, str]:
         return command, ""
 
     g = gpu if gpu is not None else gpu_state()
-    on_gpu = str(g.get("DM_GPU", "0")) == "1"
+    on_gpu = str(g.get("LYRA_GPU", "0")) == "1"
     notes = []
     out = command
 
     # Pin hashcat to the GPU when one is usable. Left alone otherwise: forcing
     # -D 2 with no GPU makes hashcat exit with "No devices found/left".
     if on_gpu and "-D " not in out and "--opencl-device-types" not in out:
-        out = out.replace("hashcat", f"hashcat {g.get('DM_HASHCAT_OPTS', '-D 2')}", 1)
-        notes.append(f"pinned to GPU ({g.get('DM_GPU_VENDOR', 'gpu')})")
+        out = out.replace("hashcat", f"hashcat {g.get('LYRA_HASHCAT_OPTS', '-D 2')}", 1)
+        notes.append(f"pinned to GPU ({g.get('LYRA_GPU_VENDOR', 'gpu')})")
 
     # Always bound the run. Without this a slow hash on CPU threads holds the
     # campaign for hours, which is exactly how one was lost.

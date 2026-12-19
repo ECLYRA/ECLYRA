@@ -206,7 +206,7 @@ def _exchange(url: str, method: str, headers: dict, payload: Optional[dict], clo
 
 def _rpc(url: str, headers: dict, method: str, params: Optional[dict], clock: _Clock,
          seen: Optional[dict] = None) -> Tuple[dict, dict]:
-    msg_id = f"dm-ready-{method.replace('/', '-')}-{uuid.uuid4().hex[:10]}"
+    msg_id = f"lyra-ready-{method.replace('/', '-')}-{uuid.uuid4().hex[:10]}"
     payload = {"jsonrpc": "2.0", "id": msg_id, "method": method, **({"params": params} if params is not None else {})}
     status, rh, text = _exchange(url, "POST", headers, payload, clock, want_id=msg_id, seen=seen)
     if status != 200:

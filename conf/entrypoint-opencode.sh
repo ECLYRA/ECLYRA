@@ -179,9 +179,9 @@ mkdir -p "$ECLYRA_GROWTH_DIR" 2>/dev/null || true
 # OpenCode binary which file it uses (its channel and OPENCODE_DB decide: « opencode.db » for the released build) rather
 # than guessing from the files present: an « opencode-dev.db » left by an older image must never be read instead.
 if [ -z "${ECLYRA_OPENCODE_DB:-}" ]; then
-  _dm_db="$(timeout 20 /usr/local/bin/opencode db path 2>/dev/null </dev/null | tail -n 1 | tr -d '\r')" || _dm_db=""
-  case "$_dm_db" in
-    /*.db) export ECLYRA_OPENCODE_DB="$_dm_db"; log "OpenCode session store: $_dm_db" ;;
+  _lyra_db="$(timeout 20 /usr/local/bin/opencode db path 2>/dev/null </dev/null | tail -n 1 | tr -d '\r')" || _lyra_db=""
+  case "$_lyra_db" in
+    /*.db) export ECLYRA_OPENCODE_DB="$_lyra_db"; log "OpenCode session store: $_lyra_db" ;;
     *) log "WARNING: OpenCode session store not reported; the MCP falls back to OpenCode's naming rule" ;;
   esac
 fi

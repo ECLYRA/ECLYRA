@@ -110,7 +110,7 @@ RUN chmod 0755 /etc/opencode && chmod 0444 /etc/opencode/opencode.json
 # Eclyra MCP Server (embedded, CLEAN)
 # ------------------------------------------------------------
 
-ENV DM_MCP_HOME=/opt/eclyra/mcp
+ENV LYRA_MCP_HOME=/opt/eclyra/mcp
 
 # Dépendances runtime strictement nécessaires au MCP
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -121,14 +121,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
  && rm -rf /var/lib/apt/lists/*
 
 # Copie du serveur MCP Eclyra
-COPY mcp ${DM_MCP_HOME}/server
+COPY mcp ${LYRA_MCP_HOME}/server
 
 # Copie des workflow vers default-workflow qui seront ensuite copié vers le volume partagé pour éviter des écraser
 RUN mkdir -p /opt/eclyra/default-workflows
 COPY mcp/src/tools/workflows /opt/eclyra/default-workflows
 
 # Installation MCP (EXTRACTION PROPRE de install.sh)
-RUN cd ${DM_MCP_HOME}/server \
+RUN cd ${LYRA_MCP_HOME}/server \
  && python3 -m venv .venv \
  && . .venv/bin/activate \
  && pip install --upgrade pip \
@@ -149,7 +149,7 @@ RUN printf '%s\n' \
 # ------------------------------------------------------------
 
 # Install prompt_toolkit inside MCP venv
-RUN cd ${DM_MCP_HOME}/server \
+RUN cd ${LYRA_MCP_HOME}/server \
  && . .venv/bin/activate \
  && pip install prompt_toolkit
 

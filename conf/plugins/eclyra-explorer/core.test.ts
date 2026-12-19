@@ -106,11 +106,11 @@ describe("markdown report", () => {
     expect(s.map((x) => x.title)).toEqual(["T"])
   })
   test("report model metadata lines (section marker, link anchors) are never shown", () => {
-    const md = "# R\n\n<!-- dm-section: cyber-score -->\n## 1. Cyber Score\n<a id=\"cyber_score\"></a>\n\ntext\n```\n<a id=\"kept\"></a>\n```\n"
+    const md = "# R\n\n<!-- lyra-section: cyber-score -->\n## 1. Cyber Score\n<a id=\"cyber_score\"></a>\n\ntext\n```\n<a id=\"kept\"></a>\n```\n"
     const s = splitSections(md)
     expect(s.map((x) => x.title)).toEqual(["R", "1. Cyber Score"])
     expect(s[1].body).not.toContain("<a id=\"cyber_score\">")
-    expect(s[1].body).not.toContain("dm-section")
+    expect(s[1].body).not.toContain("lyra-section")
     expect(s[1].body).toContain("<a id=\"kept\"></a>")
   })
 
@@ -283,15 +283,15 @@ describe("visual primitives use real data only", () => {
 
 describe("splitSections: server section ids", () => {
   test("the id marker is never shown and keys the next heading", () => {
-    const md = "# R\n\n<!-- dm-section: management-summary -->\n## MANAGEMENT SUMMARY\ntext\n\n<!-- dm-section: fix-first -->\n\n## PRIORITIZED TREATMENT PLAN\nrows\n"
+    const md = "# R\n\n<!-- lyra-section: management-summary -->\n## MANAGEMENT SUMMARY\ntext\n\n<!-- lyra-section: fix-first -->\n\n## PRIORITIZED TREATMENT PLAN\nrows\n"
     const s = splitSections(md)
     expect(s.map((x) => x.key ?? null)).toEqual([null, "management-summary", "fix-first"])
-    expect(s.some((x) => x.body.includes("dm-section"))).toBe(false)
+    expect(s.some((x) => x.body.includes("lyra-section"))).toBe(false)
   })
   test("a marker followed by text, or inside a fence, keys nothing", () => {
-    const s = splitSections("<!-- dm-section: a -->\ntext\n## H\n```\n<!-- dm-section: b -->\n## not a heading\n```\n")
+    const s = splitSections("<!-- lyra-section: a -->\ntext\n## H\n```\n<!-- lyra-section: b -->\n## not a heading\n```\n")
     expect(s.find((x) => x.title === "H")?.key).toBeUndefined()
-    expect(s.map((x) => x.body).join("")).toContain("<!-- dm-section: b -->")
+    expect(s.map((x) => x.body).join("")).toContain("<!-- lyra-section: b -->")
   })
   test("old reports without markers split as before", () => {
     expect(splitSections("## FIX FIRST\nx\n").map((x) => [x.title, x.key])).toEqual([["FIX FIRST", undefined]])

@@ -440,7 +440,7 @@ SECTION A — REDIS
    a cron dir or web root):
    redis-cli ... CONFIG SET dir /var/spool/cron/
    redis-cli ... CONFIG SET dbfilename root
-   redis-cli ... SET x "\n* * * * * id > /tmp/.dm_proof\n"
+   redis-cli ... SET x "\n* * * * * id > /tmp/.lyra_proof\n"
    redis-cli ... SAVE
    Only perform this chain when CONFIG SET on dir/dbfilename actually
    succeeds (proves write capability) and revert dir/dbfilename to their

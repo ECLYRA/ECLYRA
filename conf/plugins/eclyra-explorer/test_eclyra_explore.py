@@ -109,8 +109,8 @@ class AdapterTests(unittest.TestCase):
             content = json.loads(out)["content"]
             self.assertEqual(code, 0)
             self.assertNotIn(SECRET, content)
-            self.assertIn("<!-- dm-section: cyber-score -->", content)
-            self.assertLess(content.index("dm-section: cyber-score"), content.index("dm-section: detailed-findings"))
+            self.assertIn("<!-- lyra-section: cyber-score -->", content)
+            self.assertLess(content.index("lyra-section: cyber-score"), content.index("lyra-section: detailed-findings"))
         real = dx.load_redaction
         dx.load_redaction = lambda *_: None
         self.addCleanup(setattr, dx, "load_redaction", real)

@@ -108,15 +108,15 @@ def test_finalisation_writes_the_model_report(store):
     camp = js.load_campaign(CID)
     assert camp["report_model_version"] == "eclyra-report/v2"
     body = (js.REPORTS_DIR / camp["report_path"].split("/")[-1]).read_text(encoding="utf-8")
-    assert re.findall(r"<!-- dm-section: ([a-z-]+) -->", body) == [x.replace("_", "-") for x in RM.SECTION_IDS]
+    assert re.findall(r"<!-- lyra-section: ([a-z-]+) -->", body) == [x.replace("_", "-") for x in RM.SECTION_IDS]
     assert "Agent summary." in body and "(community)" in body
     for s in store["secrets"]:
         assert s not in body, s
     # numbers parity: the file states the model's counts
     m = RL.model_doc(CID)
-    es = body.split("<!-- dm-section: executive-summary -->")[1].split("<!-- dm-section:")[0]
+    es = body.split("<!-- lyra-section: executive-summary -->")[1].split("<!-- lyra-section:")[0]
     assert re.search(rf"^\| Total \| {m['counts']['total_findings']} \| {m['counts']['exploited']} \|", es, re.M)
-    tp = body.split("<!-- dm-section: treatment-plan -->")[1].split("<!-- dm-section:")[0]
+    tp = body.split("<!-- lyra-section: treatment-plan -->")[1].split("<!-- lyra-section:")[0]
     assert len(re.findall(r"^\| \d+ \| \[", tp, re.M)) == RM.numbers_of(m)["treatment_plan"]["actions"]
     assert set(RMD.internal_links(body)) <= set(RMD.anchors(body))
 

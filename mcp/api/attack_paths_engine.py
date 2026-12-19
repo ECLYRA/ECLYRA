@@ -229,7 +229,7 @@ def prioritize_corrections(scenarios: List[Any], findings_in: List[Any], groups:
 
 def _prioritize(scenarios: List[Any], findings_in: List[Any], groups: Optional[List[Any]],
                 completion: bool, budget: Optional[Dict[str, float]]) -> Dict[str, Any]:
-    """``completion`` (P7 fix 8, API flag DM_RANKING_COMBOS, default False = unchanged output): when no single fix
+    """``completion`` (P7 fix 8, API flag LYRA_RANKING_COMBOS, default False = unchanged output): when no single fix
     interrupts an open scenario any more (OR steps), the greedy ranking is COMPLETED by the combination of fixes
     with the best interrupted-scenarios-per-fix ratio that blocks one step (one fix per alternative; graphbench C1),
     then the greedy resumes. Greedy entries are a prefix tagged ``source: greedy``; combination entries carry

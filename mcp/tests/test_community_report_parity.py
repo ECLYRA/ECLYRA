@@ -73,7 +73,7 @@ def _report() -> str:
 
 
 def _section(md: str, title: str) -> str:
-    m = re.search(rf"^## {re.escape(title)}\n(.*?)(?=^<!-- dm-section|^## |^---\n\n\*Report auto-generated|\Z)", md, re.S | re.M)
+    m = re.search(rf"^## {re.escape(title)}\n(.*?)(?=^<!-- lyra-section|^## |^---\n\n\*Report auto-generated|\Z)", md, re.S | re.M)
     assert m, f"section {title} missing"
     return m.group(1)
 
@@ -206,7 +206,7 @@ def test_finalize_writes_the_annex_into_the_report_file(store):
     # report model (L6): the annex content is part of the model sections (technique mappings under the framework
     # assessment, the declared links under the attack paths); the agent's summary is quoted and labelled
     assert "### Technique and reference mappings" in body and "### Links declared by the agents" in body
-    assert body.index("<!-- dm-section: framework-assessment -->") < body.index("### Technique and reference mappings")
-    assert body.index("<!-- dm-section: attack-paths -->") < body.index("### Links declared by the agents")
-    es = body.split("<!-- dm-section: executive-summary -->")[1].split("<!-- dm-section:")[0]
+    assert body.index("<!-- lyra-section: framework-assessment -->") < body.index("### Technique and reference mappings")
+    assert body.index("<!-- lyra-section: attack-paths -->") < body.index("### Links declared by the agents")
+    es = body.split("<!-- lyra-section: executive-summary -->")[1].split("<!-- lyra-section:")[0]
     assert "*Written by the testing agent (quoted as written, not verified by the server).*\n\n> Done." in es

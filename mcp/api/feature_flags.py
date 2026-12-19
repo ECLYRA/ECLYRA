@@ -15,21 +15,21 @@ from typing import Dict
 
 # name -> one-line description (also the registry checked by the tests: every flag is OFF by default)
 FLAGS: Dict[str, str] = {
-    "DM_DERIVE_KEEP_REACHED_OBJECTIVE": "derive_scenarios keeps an inlined producer's own chain when it reaches an "
+    "LYRA_DERIVE_KEEP_REACHED_OBJECTIVE": "derive_scenarios keeps an inlined producer's own chain when it reaches an "
                                         "objective no kept chain reaches",
-    "DM_STABLE_PATH_IDS": "path ids hash the source chain id (stable across remediations) and the list document "
+    "LYRA_STABLE_PATH_IDS": "path ids hash the source chain id (stable across remediations) and the list document "
                           "carries a legacy-id alias table for one version",
-    "DM_RANKING_COMBOS": "the ranking is completed by combinations of fixes when no single fix interrupts an open "
+    "LYRA_RANKING_COMBOS": "the ranking is completed by combinations of fixes when no single fix interrupts an open "
                          "scenario; the greedy prefix and its gap stay visible",
-    "DM_R3_EXPLOIT_ORIGIN": "R3 starts at the node the exploit was sent to (endpoint), not at the node the finding "
+    "LYRA_R3_EXPLOIT_ORIGIN": "R3 starts at the node the exploit was sent to (endpoint), not at the node the finding "
                             "is attached to, when the finding is attached to the reached data store",
-    "DM_MAX_RANKED_PATHS": "integer: proven paths above which the ranking is refused as too-large (default 200)",
+    "LYRA_MAX_RANKED_PATHS": "integer: proven paths above which the ranking is refused as too-large (default 200)",
 }
 
 # Never enabled in Community, whatever the environment says: they would count a path as proven on data the server
 # did not record (a derived chain, a chain declared at finalisation) or need a fingerprint store Community lacks.
-FORCED_OFF = frozenset({"DM_LEGACY_DERIVED_PROOF", "DM_FINALIZE_CHAINS_AS_PATHS", "DM_ARTIFACT_FINGERPRINTS",
-                        "DM_TOOL_PROVENANCE"})
+FORCED_OFF = frozenset({"LYRA_LEGACY_DERIVED_PROOF", "LYRA_FINALIZE_CHAINS_AS_PATHS", "LYRA_ARTIFACT_FINGERPRINTS",
+                        "LYRA_TOOL_PROVENANCE"})
 
 _TRUE = {"1", "true", "yes", "on"}
 _FALSE = {"0", "false", "no", "off"}

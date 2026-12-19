@@ -355,7 +355,7 @@ Eclyra links findings into attack paths with the attack-path engine shared with 
 4. **Label by the weakest link.** An **Evidence-Backed Attack Path** needs every step supported by a server rule or
    qualification. Everything else is a **Possible Attack Path**: a hypothesis, never ranked.
 
-**What this means in Community.** Community has no execution ledger (`DM_TOOL_PROVENANCE` is forced off) and the
+**What this means in Community.** Community has no execution ledger (`LYRA_TOOL_PROVENANCE` is forced off) and the
 agent-written evidence text is withheld from the engine, so no link can be qualified: **`proven_paths = 0` by
 construction**. Every path you see is a Possible Attack Path, of one of two kinds: built from the agents'
 declarations (« declared by the agent, not verified »), or inferred by the server from the infrastructure topology
@@ -2897,10 +2897,10 @@ acceleration, so a GPU that hashcat cannot actually use is reported as absent
 rather than advertised. The result is written to `/run/eclyra-gpu.env`:
 
 ```
-DM_GPU=1
-DM_GPU_VENDOR=nvidia
-DM_GPU_NAME=NVIDIA GeForce RTX 5060 Laptop GPU
-DM_HASHCAT_OPTS=-D 2
+LYRA_GPU=1
+LYRA_GPU_VENDOR=nvidia
+LYRA_GPU_NAME=NVIDIA GeForce RTX 5060 Laptop GPU
+LYRA_HASHCAT_OPTS=-D 2
 ```
 
 The executor reads it and rewrites hashcat invocations: pinned to the GPU when

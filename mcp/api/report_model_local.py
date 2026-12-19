@@ -58,7 +58,7 @@ def load_redaction():
 
 
 def _strip_heading(md: str) -> str:
-    lines = [ln for ln in str(md or "").split("\n") if not ln.lstrip().startswith("<!-- dm-section:")]
+    lines = [ln for ln in str(md or "").split("\n") if not ln.lstrip().startswith("<!-- lyra-section:")]
     while lines and (not lines[0].strip() or lines[0].strip() == "---"):
         lines.pop(0)
     if lines and lines[0].startswith("## "):

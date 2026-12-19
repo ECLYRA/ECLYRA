@@ -97,9 +97,9 @@ def srv(monkeypatch, tmp_path):
     monkeypatch.setattr(js, "CAMPAIGNS_DIR", tmp_path / "campaigns")
     monkeypatch.setattr(js, "VULNERABILITIES_DIR", tmp_path / "vulnerabilities")
     monkeypatch.setattr(js, "INFRASTRUCTURE_DIR", tmp_path / "infrastructure", raising=False)
-    monkeypatch.delenv("DM_TOOL_PROVENANCE", raising=False)
+    monkeypatch.delenv("LYRA_TOOL_PROVENANCE", raising=False)
     monkeypatch.delenv(pc.ENV_VAR, raising=False)
-    monkeypatch.setenv("DM_AGENT_EVIDENCE_TAGGING", "1")
+    monkeypatch.setenv("LYRA_AGENT_EVIDENCE_TAGGING", "1")
     tp.Store.forget()
     tp._RUN_CACHE.clear()
     from src import server as s

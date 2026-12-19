@@ -424,7 +424,7 @@ PHASE 2: EXCHANGE ON-PREM (the richest target in this plane)
   UNPATCHED BUILD plus the reachable directories. Never fire the chain.
 - With a credential, EWS is the whole mailbox in one SOAP endpoint, proven by a
   FindItem on the inbox:
-  eclyra_execute_command(command="bash -c 'timeout 30 curl -sk -u \"$MAIL_USER:$MAIL_PASS\" https://<host>/EWS/Exchange.asmx -H \"Content-Type: text/xml\" -d @/tmp/dm_finditem.xml 2>&1 | head -40'")
+  eclyra_execute_command(command="bash -c 'timeout 30 curl -sk -u \"$MAIL_USER:$MAIL_PASS\" https://<host>/EWS/Exchange.asmx -H \"Content-Type: text/xml\" -d @/tmp/lyra_finditem.xml 2>&1 | head -40'")
   EWS also answers ResolveNames, which enumerates the GLOBAL ADDRESS LIST: every
   employee, title, department and internal alias. That is a CONFIRMED information
   disclosure and the input to any later social-engineering assessment.
@@ -446,7 +446,7 @@ PHASE 3: OPEN RELAY AND SUBMISSION ABUSE (prove delivery, never assume it)
 
 - A 250 on RCPT TO is NOT an open relay: the proof is a DELIVERED message, tested in
   one bounded dialogue against a recipient the operator controls.
-  eclyra_execute_command(command="bash -c 'printf \"EHLO dm-test.local\\r\\nMAIL FROM:<test@dm-test.local>\\r\\nRCPT TO:<$OP_MAILBOX>\\r\\nDATA\\r\\nSubject: DM RELAY TEST\\r\\n\\r\\nAuthorised security test.\\r\\n.\\r\\nQUIT\\r\\n\" | timeout 25 nc -w 10 <mailhost> 25 2>&1'")
+  eclyra_execute_command(command="bash -c 'printf \"EHLO lyra-test.local\\r\\nMAIL FROM:<test@lyra-test.local>\\r\\nRCPT TO:<$OP_MAILBOX>\\r\\nDATA\\r\\nSubject: DM RELAY TEST\\r\\n\\r\\nAuthorised security test.\\r\\n.\\r\\nQUIT\\r\\n\" | timeout 25 nc -w 10 <mailhost> 25 2>&1'")
   CONFIRMED only when the message ARRIVES. Quote the final 250 with its queue id,
   then quote the received message headers from the operator mailbox.
 - Relay variants worth one attempt each: a null sender (MAIL FROM:<>), a source
@@ -464,7 +464,7 @@ PHASE 4: USER ENUMERATION (bounded, always)
 
 - VRFY and EXPN, one probe each for a known-good and a known-bad name: differing
   responses are a CONFIRMED enumeration oracle.
-  eclyra_execute_command(command="bash -c 'printf \"EHLO dm-test.local\\r\\nVRFY root\\r\\nVRFY dm-nosuchuser-9182\\r\\nQUIT\\r\\n\" | timeout 20 nc -w 8 <mailhost> 25 2>&1'")
+  eclyra_execute_command(command="bash -c 'printf \"EHLO lyra-test.local\\r\\nVRFY root\\r\\nVRFY lyra-nosuchuser-9182\\r\\nQUIT\\r\\n\" | timeout 20 nc -w 8 <mailhost> 25 2>&1'")
 - RCPT TO differential: a 550 "unknown user" for a bad address against a 250 for a
   valid one is the same oracle in different clothing and it survives VRFY being
   disabled. Two probes prove it. NEVER walk a name list: the finding is the oracle,
@@ -530,7 +530,7 @@ PHASE 8: SPF, DKIM, DMARC AND PROVING SPOOFABILITY
   shared provider authorising thousands of unrelated senders.
 - PROVE it, do not describe it. Send ONE message with a From: header of the target
   domain to the mailbox the operator controls, then read the delivered headers:
-  eclyra_execute_command(command="bash -c 'printf \"EHLO dm-test.local\\r\\nMAIL FROM:<noreply@<domain>>\\r\\nRCPT TO:<$OP_MAILBOX>\\r\\nDATA\\r\\nFrom: IT Support <it-support@<domain>>\\r\\nSubject: DM SPOOF TEST\\r\\n\\r\\nAuthorised security test.\\r\\n.\\r\\nQUIT\\r\\n\" | timeout 25 nc -w 10 <relay-host> 25 2>&1'")
+  eclyra_execute_command(command="bash -c 'printf \"EHLO lyra-test.local\\r\\nMAIL FROM:<noreply@<domain>>\\r\\nRCPT TO:<$OP_MAILBOX>\\r\\nDATA\\r\\nFrom: IT Support <it-support@<domain>>\\r\\nSubject: DM SPOOF TEST\\r\\n\\r\\nAuthorised security test.\\r\\n.\\r\\nQUIT\\r\\n\" | timeout 25 nc -w 10 <relay-host> 25 2>&1'")
   The Authentication-Results header of the delivered message IS the finding:
   quote spf=, dkim= and dmarc= verbatim. A message landing in the inbox with
   dmarc=none or dmarc=fail and no rejection is CONFIRMED domain spoofing. Note

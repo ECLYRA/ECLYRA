@@ -236,7 +236,7 @@ class EclyraDockerClient:
         if getattr(self, "_gpu_cache", None) is not None:
             return self._gpu_cache
 
-        state = {"DM_GPU": "0", "DM_GPU_VENDOR": "unknown", "DM_HASHCAT_OPTS": ""}
+        state = {"LYRA_GPU": "0", "LYRA_GPU_VENDOR": "unknown", "LYRA_HASHCAT_OPTS": ""}
         try:
             exec_id = self.client.api.exec_create(
                 container=container.id,

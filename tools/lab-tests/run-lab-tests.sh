@@ -32,8 +32,8 @@ chk(){ local out; out="$(dex "$3")"; if printf '%s' "$out" | grep -qi -- "$2"; t
 
 echo "== lab setup =="
 # Redis lab (unauthenticated — messaging-cache)
-docker rm -f dm-redis-lab >/dev/null 2>&1
-docker run -d --name dm-redis-lab --network "$NET" redis:7 redis-server --protected-mode no >/dev/null 2>&1 \
+docker rm -f lyra-redis-lab >/dev/null 2>&1
+docker run -d --name lyra-redis-lab --network "$NET" redis:7 redis-server --protected-mode no >/dev/null 2>&1 \
   && echo "  redis-lab up (127.0.0.1:6379)" || echo "  redis-lab FAILED"
 sleep 2
 
@@ -45,8 +45,8 @@ MYSQL_HOST="${MYSQL_HOST:-172.22.0.2}"; MYSQL_CRED="${MYSQL_CRED:--uroot -prootw
 echo "[messaging-cache / Redis]"
 chk "redis PING (unauth positive artifact)"       "PONG"  "redis-cli -h 127.0.0.1 -p 6379 PING"
 chk "redis CONFIG GET dir (RDB-write RCE primitive)" "/data" "redis-cli -h 127.0.0.1 CONFIG GET dir"
-chk "redis unauth write CONFIRMED"                "ok"    "redis-cli -h 127.0.0.1 SET dm_probe ok >/dev/null; redis-cli -h 127.0.0.1 GET dm_probe"
-dex "redis-cli -h 127.0.0.1 DEL dm_probe" >/dev/null
+chk "redis unauth write CONFIRMED"                "ok"    "redis-cli -h 127.0.0.1 SET lyra_probe ok >/dev/null; redis-cli -h 127.0.0.1 GET lyra_probe"
+dex "redis-cli -h 127.0.0.1 DEL lyra_probe" >/dev/null
 
 echo "[sql-databases / MySQL @ vulnapp-mysql]"
 chk "mysql connect + version"                 "^[0-9]"        "mysql -h $MYSQL_HOST $MYSQL_CRED -N -e 'select version();'"

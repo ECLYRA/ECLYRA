@@ -373,7 +373,7 @@ def _command_argv(segment: str) -> List[str]:
 _LOOP_RE = re.compile(r"\bfor\s+(?P<var>[A-Za-z_]\w*)\s+in\s+(?P<words>[^;\n&|()`$]*?)\s*(?:;|\n)\s*do\b")
 # a loop word that starts with « / » ends the authority of a URL it is glued to: the host cannot change
 _PATH_WORD_RE = re.compile(r"/[A-Za-z0-9._~%/+=,:@-]*")
-_SUBST_MARK = "__dm_subst__"
+_SUBST_MARK = "__lyra_subst__"
 _SUBST_FILTERS = {"head", "tail", "grep", "egrep", "fgrep", "cut", "tr", "wc", "sort", "uniq", "jq"}
 # curl --write-out variables that never print the request's host, address or URL
 _CURL_SAFE_WRITEOUT = {

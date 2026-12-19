@@ -16,7 +16,7 @@ services:
     network_mode: "host"
 
     environment:
-      - DM_MODE=default
+      - LYRA_MODE=default
 
     ports:
       - "9222:9222"

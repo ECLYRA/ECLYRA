@@ -157,7 +157,7 @@ def _insert_after_section(content: str, heading: str, extra: str) -> str:
     if start < 0:
         return content.rstrip("\n") + "\n\n" + extra + "\n"
     after = start + len(heading)
-    found = [i for i in (content.find("\n## ", after), content.find("\n<!-- dm-section:", after)) if i >= 0]
+    found = [i for i in (content.find("\n## ", after), content.find("\n<!-- lyra-section:", after)) if i >= 0]
     nxt = min(found) if found else -1     # a section id marker belongs to the heading after it
     if nxt < 0:
         return content.rstrip("\n") + "\n\n" + extra + "\n"

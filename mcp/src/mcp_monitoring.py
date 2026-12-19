@@ -8,7 +8,7 @@ This console listens on both. It used to ignore its argument and listen only on 
 session was never shown (a user report: « streaming MCP output... » and nothing else).
 
 The sockets are mode 0660 (never world-writable). In Community the MCP server and this console both run as root in the
-opencode container; when the image provides an ``eclyra`` group (or DM_GID), the sockets are handed to it so an MCP
+opencode container; when the image provides an ``eclyra`` group (or LYRA_GID), the sockets are handed to it so an MCP
 server running as that unprivileged group can still connect.
 
 Only output produced while the console is open is shown (it is a live stream, not a replay). When nothing arrives,
@@ -43,8 +43,8 @@ def session_sock_path(session_id: str) -> str:
 
 
 def _stream_gid():
-    """Group the MCP server runs with (DM_GID, else the image's ``eclyra`` group); None when unknown."""
-    raw = os.environ.get("DM_GID", "").strip()
+    """Group the MCP server runs with (LYRA_GID, else the image's ``eclyra`` group); None when unknown."""
+    raw = os.environ.get("LYRA_GID", "").strip()
     if raw.isdigit():
         return int(raw)
     try:

@@ -70,11 +70,11 @@ def test_log_injection_newlines_ansi_bidi_in_user_names():
 def test_no_secret_by_key_or_by_shape():
     ev = T.event("admin.credential.create", "success", actor="alice", reason=f"Bearer {SECRETS[1]}",
                  details={"password": SECRETS[0], "api_key": "x", "Authorization": "Basic YWxhZGRpbg==",
-                          "csrf_token": "abc", "cookie": "dm_session=1", "provider": "github",
+                          "csrf_token": "abc", "cookie": "lyra_session=1", "provider": "github",
                           "text": f"token {SECRETS[2]} and {SECRETS[3]} and {SECRETS[4]}",
                           "nested": {"client_secret": "zzz", "fine": "ok"}})
     blob = T.to_json(ev) + T.to_text(ev)
-    for s in SECRETS + ["YWxhZGRpbg==", "dm_session=1", "zzz"]:
+    for s in SECRETS + ["YWxhZGRpbg==", "lyra_session=1", "zzz"]:
         assert s not in blob, s
     assert ev["details"]["provider"] == "github" and ev["details"]["nested"]["fine"] == "ok"
     assert ev["details"]["password"] == T.REDACTED

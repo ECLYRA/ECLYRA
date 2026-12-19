@@ -629,7 +629,7 @@ def _leaf(path: str) -> str:
 
 
 def _anonymous_get_index(all_: List[Dict[str, Any]]) -> Dict[str, List[Any]]:
-    """P7 fix 2 (DM_ARTIFACT_FINGERPRINTS): unauthenticated GET/HEAD requests by host, computed once per derivation
+    """P7 fix 2 (LYRA_ARTIFACT_FINGERPRINTS): unauthenticated GET/HEAD requests by host, computed once per derivation
     (the scan below recomputed every finding's requests for every link: O(F^2) regex work)."""
     out: Dict[str, List[Any]] = {}
     for c in all_:
@@ -993,10 +993,10 @@ def derive_observed_input(nodes_list: Optional[List[Dict[str, Any]]], vulns: Opt
         artefacts_of[a["id"]] = lst
         for x in lst:
             sources[x["value"]] = sources.get(x["value"], 0) + 1
-    # P7 fix 2 (flag DM_ARTIFACT_FINGERPRINTS): same R1 decisions without the O(F^2) scan. The credential slots and
+    # P7 fix 2 (flag LYRA_ARTIFACT_FINGERPRINTS): same R1 decisions without the O(F^2) scan. The credential slots and
     # inputs of each finding are indexed once by 8-grams; every candidate is verified with the exact same
     # predicate (`presents` / substring), so the index only prunes findings that cannot match.
-    fp_mode = feature_flags.enabled("DM_ARTIFACT_FINGERPRINTS")
+    fp_mode = feature_flags.enabled("LYRA_ARTIFACT_FINGERPRINTS")
     anon_index: Optional[Dict[str, List[Any]]] = None
     if fp_mode:
         index = _R1Index(findings)
@@ -1194,11 +1194,11 @@ def derive_observed_input(nodes_list: Optional[List[Dict[str, Any]]], vulns: Opt
         })
 
     # ---------- R3 reach ----------
-    # P7 fix 4 (flag DM_R3_EXPLOIT_ORIGIN): the push_finding docstring asks agents to attach a DB leak to the DATABASE
+    # P7 fix 4 (flag LYRA_R3_EXPLOIT_ORIGIN): the push_finding docstring asks agents to attach a DB leak to the DATABASE
     # node, while R3 needs the reach to go to ANOTHER node: the same proof then gave no link (02 C6). Under the flag,
     # when the finding's own node IS the reached node, R3 starts at the node the exploit was SENT to (its endpoint's
     # host, an application / service / endpoint node). The reach proof itself is unchanged.
-    r3_origin = feature_flags.enabled("DM_R3_EXPLOIT_ORIGIN")
+    r3_origin = feature_flags.enabled("LYRA_R3_EXPLOIT_ORIGIN")
 
     def origin_or(frm_: Optional[str], to_: str, f_: Dict[str, Any]) -> Optional[str]:
         if not r3_origin or frm_ != to_:

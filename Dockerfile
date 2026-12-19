@@ -135,7 +135,7 @@ RUN gcc -O2 -static -I /src/include -o /iso20-exi-decode /src/iso20_exi_decode.c
 FROM nvidia/cuda:13.1.0-devel-ubuntu22.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
-    DM_HOME=/opt/eclyra
+    LYRA_HOME=/opt/eclyra
 
 # ------------------------------------------------------------
 # Runtime OS dependencies
@@ -389,7 +389,7 @@ RUN mkdir -p /usr/share/wordlists /usr/share/dirb \
  && ln -sfn /out/seclists /usr/share/seclists \
  && ln -sfn /usr/share/seclists /usr/share/wordlists/seclists \
  && ln -sfn /out/wordlists/dirb /usr/share/dirb/wordlists \
- && ln -sfn /usr/share/seclists ${DM_HOME}/seclists
+ && ln -sfn /usr/share/seclists ${LYRA_HOME}/seclists
 
 # ------------------------------------------------------------
 # Full rockyou.txt (134 MB) — required for hash cracking
@@ -412,7 +412,7 @@ ENV NVIDIA_VISIBLE_DEVICES=all \
     NVIDIA_DRIVER_CAPABILITIES=compute,utility
 
 ENV SECLISTS=/usr/share/seclists \
-    NUCLEI_TEMPLATES=${DM_HOME}/nuclei-templates
+    NUCLEI_TEMPLATES=${LYRA_HOME}/nuclei-templates
 
 # ------------------------------------------------------------
 # Binary and wrapper installations

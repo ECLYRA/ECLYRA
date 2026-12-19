@@ -45,7 +45,7 @@ class JsonFormatter(logging.Formatter):
     """One JSON object per line; a security event keeps its taxonomy fields."""
 
     def format(self, record: logging.LogRecord) -> str:
-        ev = getattr(record, "dm_event", None)
+        ev = getattr(record, "lyra_event", None)
         if isinstance(ev, dict):
             return T.to_json(ev)
         try:
@@ -106,7 +106,7 @@ def emit(name: str, outcome: str, *, actor: Any = None, actor_role: Any = None, 
                                               T.clean_text(outcome, 16))
         return None
     try:
-        logging.getLogger(AUDIT_LOGGER).log(_level(ev), T.to_text(ev), extra={"dm_event": ev})
+        logging.getLogger(AUDIT_LOGGER).log(_level(ev), T.to_text(ev), extra={"lyra_event": ev})
     except Exception:  # noqa: BLE001
         pass
     return ev

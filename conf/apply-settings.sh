@@ -225,8 +225,8 @@ fi
 if [ "${ECLYRA_MCP_TRANSPORT:-http}" = "stdio" ]; then
   MCP_ECLYRA='"eclyra": { "type": "local", "command": ["/usr/local/bin/eclyra-mcp"], "timeout": 36000000, "enabled": true }'
 else
-  _DM_MCP_URL="http://${ECLYRA_MCP_HOST:-127.0.0.1}:${ECLYRA_MCP_PORT:-8181}${ECLYRA_MCP_PATH:-/mcp}"
-  MCP_ECLYRA="\"eclyra\": { \"type\": \"remote\", \"url\": \"${_DM_MCP_URL}\", \"enabled\": true }"
+  _LYRA_MCP_URL="http://${ECLYRA_MCP_HOST:-127.0.0.1}:${ECLYRA_MCP_PORT:-8181}${ECLYRA_MCP_PATH:-/mcp}"
+  MCP_ECLYRA="\"eclyra\": { \"type\": \"remote\", \"url\": \"${_LYRA_MCP_URL}\", \"enabled\": true }"
 fi
 
 # Native opencode tools (port of Pro RT-14, lot X5: the model never gets a shell in the opencode container). Every

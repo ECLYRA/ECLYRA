@@ -146,9 +146,9 @@ def main():
     ap.add_argument("--report", default=os.path.join(REPO, "reports", "e2e-campaign.md"))
     args = ap.parse_args()
 
-    juice, dvwa, redis, mysql = (ip_of(c) for c in ("dm-juice", "dm-dvwa", "dm-redis", "dm-mysql"))
+    juice, dvwa, redis, mysql = (ip_of(c) for c in ("lyra-juice", "lyra-dvwa", "lyra-redis", "lyra-mysql"))
     missing = [n for n, v in
-               (("dm-juice", juice), ("dm-dvwa", dvwa), ("dm-redis", redis), ("dm-mysql", mysql))
+               (("lyra-juice", juice), ("lyra-dvwa", dvwa), ("lyra-redis", redis), ("lyra-mysql", mysql))
                if not v]
     if missing:
         print(f"{RED}lab containers not reachable: {', '.join(missing)}{OFF}")

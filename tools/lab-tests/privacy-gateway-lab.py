@@ -169,7 +169,7 @@ def property_a_no_blocking():
 def property_b_no_injection():
     section("B. a rehydrated value cannot break out of its shell context")
     gw = CommandGateway(policy=GatewayPolicy.DEGRADE)
-    workdir = tempfile.mkdtemp(prefix="dm-lab-")
+    workdir = tempfile.mkdtemp(prefix="lyra-lab-")
     marker = os.path.join(workdir, "pwned")
 
     # A hostile value that reached the vault through tool output. `_URL_RE`
@@ -275,7 +275,7 @@ def property_d_output_masked():
     section("D. whatever a command prints, the model receives tokens")
     gw = CommandGateway(policy=GatewayPolicy.DEGRADE)
     v = new_vault("lab-d")
-    workdir = tempfile.mkdtemp(prefix="dm-lab-")
+    workdir = tempfile.mkdtemp(prefix="lyra-lab-")
     loot = os.path.join(workdir, "config.php")
     with open(loot, "w", encoding="utf-8") as fh:
         fh.write(

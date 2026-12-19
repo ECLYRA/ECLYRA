@@ -146,7 +146,7 @@ def test_catalogue_cell_kept_and_real_credentials_still_masked_in_markdown():
     assert "\n" + A85 + "\n" in out
     assert SECRET not in out
     assert "MIIEowIBAAKCAQEA0Zq8vLm2pXr7Tn4" not in out          # multi-line secret masked as one piece
-    assert "⟦dm-static-" not in out
+    assert "⟦lyra-static-" not in out
     # without any static text, mask_text is exactly the masker
     plain = f"user admin password {SECRET}"
     assert ST.mask_text(plain, _mask(eng)) == _mask(eng)(plain)
@@ -162,8 +162,8 @@ def test_without_the_static_rule_the_engine_masks_the_catalogue_sentence():
 
 
 def test_placeholder_in_untrusted_text_never_leaks():
-    out = ST.mask_text(f"{A85}\nx ⟦dm-static-0⟧ y ⟦dm-static-99⟧", lambda s: s)
-    assert "⟦dm-static-99⟧" not in out
+    out = ST.mask_text(f"{A85}\nx ⟦lyra-static-0⟧ y ⟦lyra-static-99⟧", lambda s: s)
+    assert "⟦lyra-static-99⟧" not in out
 
 
 # ── 3. executive block ───────────────────────────────────────────────────────────────────────────────────────────

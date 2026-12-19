@@ -1,7 +1,7 @@
 """Markdown rendering of the report model (``eclyra-report/v2``), both editions.
 
 Deterministic: the same model gives the same bytes. Writes only what the model holds (no number is computed here).
-Every section starts with ``<!-- dm-section: <id> -->`` on the line before its ``## `` heading (stable ids with ``-``
+Every section starts with ``<!-- lyra-section: <id> -->`` on the line before its ``## `` heading (stable ids with ``-``
 for ``_``, read by the web report and the terminal explorer), every anchor an internal link points to is written as ``<a id="…"></a>``.
 Untrusted text (finding titles, agent texts, evidence) is neutralised: table cells keep one line with pipes and
 backticks escaped, raw HTML is shown as text, evidence sits in a fence longer than any backtick run it contains.
@@ -56,7 +56,7 @@ def marker_id(section_id: Any) -> str:
 
 
 def section_marker(section_id: Any) -> str:
-    return f"<!-- dm-section: {marker_id(section_id)} -->"
+    return f"<!-- lyra-section: {marker_id(section_id)} -->"
 
 
 def anchor(aid: Any) -> str:

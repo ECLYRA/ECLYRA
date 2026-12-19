@@ -204,7 +204,7 @@ def _path_id(campaign_id: str, provenance: str, objective: str, node_seq: List[s
 
 def _stable_path_id(campaign_id: str, provenance: str, objective: str, node_seq: List[str], source_id: str,
                     taken: Set[str]) -> str:
-    """P7 fix 7 (P5-B2, flag DM_STABLE_PATH_IDS): content hash that ALWAYS includes the source chain id, so a path
+    """P7 fix 7 (P5-B2, flag LYRA_STABLE_PATH_IDS): content hash that ALWAYS includes the source chain id, so a path
     keeps its id when another path with the same node sequence disappears (remediation, retest). Same format."""
     raw = "\0".join([campaign_id, provenance, objective, "\x1f".join(node_seq), source_id])
     pid = "ap_" + hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
@@ -318,10 +318,10 @@ def _analyse(campaign: Dict[str, Any], nodes: List[Dict[str, Any]], edges: List[
     records: List[Dict[str, Any]] = []
     for s in server.get("scenarios") or []:
         prov = "declared" if s.get("source") == "attack_chains_block" else "derived"
-        if prov == "declared" and not campaign.get("demo") and not feature_flags.enabled("DM_FINALIZE_CHAINS_AS_PATHS"):
+        if prov == "declared" and not campaign.get("demo") and not feature_flags.enabled("LYRA_FINALIZE_CHAINS_AS_PATHS"):
             # architecture D: the end-of-campaign narrative (ATTACK_CHAINS block) is report text only;
             # paths are assembled from the per-finding declarations (enabled_by). The labelled DEMO keeps its chains;
-            # DM_FINALIZE_CHAINS_AS_PATHS=1 restores the paths-v2 behaviour (rollback).
+            # LYRA_FINALIZE_CHAINS_AS_PATHS=1 restores the paths-v2 behaviour (rollback).
             continue
         steps = [{"node_id": st["node_id"], "satisfied_by": [list(a) for a in st["satisfied_by"]], "rationale": st.get("rationale") or ""} for st in s["steps"]]
         # a chain DECLARED at finalisation (ATTACK_CHAINS block) links its steps by the agent's word,
@@ -334,7 +334,7 @@ def _analyse(campaign: Dict[str, Any], nodes: List[Dict[str, Any]], edges: List[
         # status; any chain of 2+ steps declares transitions the server did not verify
         linked = len(steps) >= 2
         hypothesis = prov == "declared" and (not every_step_live or (
-            linked and not campaign.get("demo") and not feature_flags.enabled("DM_LEGACY_DERIVED_PROOF")))
+            linked and not campaign.get("demo") and not feature_flags.enabled("LYRA_LEGACY_DERIVED_PROOF")))
         consumer = s["id"].split(":", 1)[1] if prov == "derived" else None
         records.append({
             "source_id": s["id"], "provenance": prov, "steps": steps,
@@ -392,7 +392,7 @@ def _analyse(campaign: Dict[str, Any], nodes: List[Dict[str, Any]], edges: List[
     # response); otherwise it stays listed as a hypothesis (never ranked, never in proven counts).
     # The labelled DEMO campaign (api/demo.py, `demo: true`, never mixed with real results by the engine) is
     # synthetic by construction and keeps its documented paths.
-    legacy_claims = feature_flags.enabled("DM_LEGACY_DERIVED_PROOF") or bool(campaign.get("demo"))
+    legacy_claims = feature_flags.enabled("LYRA_LEGACY_DERIVED_PROOF") or bool(campaign.get("demo"))
     obs_links = (observed or {}).get("links") or []
     for r in records:
         if r["provenance"] != "derived":
@@ -416,7 +416,7 @@ def _analyse(campaign: Dict[str, Any], nodes: List[Dict[str, Any]], edges: List[
     # path ids, titles
     taken: Set[str] = set()
     stable_taken: Set[str] = set()
-    stable = feature_flags.enabled("DM_STABLE_PATH_IDS")
+    stable = feature_flags.enabled("LYRA_STABLE_PATH_IDS")
     paths_may_have_vanished = bool(excluded) or any(
         i.get("kind") in ("chain-already-interrupted", "chain-node-missing") for i in issues)
     records.sort(key=lambda r: (_PROV_ORDER[r["provenance"]], r["source_id"]))
@@ -493,14 +493,14 @@ def _ranking(a: Dict[str, Any]) -> Dict[str, Any]:
              "multi_fix_path_ids": [], "merged_paths": []}
     if not source:
         return {**empty, "note": "No Evidence-Backed Attack Path: nothing to rank.", "gate_reason": "status-not-ok"}
-    # P7 fix 8: the cap is raisable by DM_MAX_RANKED_PATHS (default 200, engine limit 10 000; 05b §4: ~0.2 s at 1 000)
-    if len(source) > feature_flags.int_value("DM_MAX_RANKED_PATHS", MAX_RANKED_PATHS, 1, 10000):
+    # P7 fix 8: the cap is raisable by LYRA_MAX_RANKED_PATHS (default 200, engine limit 10 000; 05b §4: ~0.2 s at 1 000)
+    if len(source) > feature_flags.int_value("LYRA_MAX_RANKED_PATHS", MAX_RANKED_PATHS, 1, 10000):
         return {**empty, "note": "too-large", "gate_reason": "too-large"}
 
     by_source = {r["source_id"]: r for r in source}
     scenarios = [{"id": r["source_id"], "entry_node_id": r["entry_node_id"], "objective_node_id": r["objective_node_id"],
                   "criticality": r["criticality"], "provenance": kind, "steps": r["steps"]} for r in source]
-    combos = feature_flags.enabled("DM_RANKING_COMBOS")  # P7 fix 8 (graphbench C1), OFF = unchanged ranking
+    combos = feature_flags.enabled("LYRA_RANKING_COMBOS")  # P7 fix 8 (graphbench C1), OFF = unchanged ranking
     result = prioritize_corrections(scenarios, a["candidates"], a["groups"], completion=combos)
     gate = ranking_gate(result)
     group_by_id = {g["id"]: g for g in a["groups"]}
@@ -977,7 +977,7 @@ def build_paths(campaign: Dict[str, Any], nodes: List[Dict[str, Any]], edges: Li
         "insights": _insights(a, records, non_admissible=set(_ranking_doc.get("non_admissible_finding_ids") or [])),
         "observed_links": _observed_links_doc(a),
     }
-    if feature_flags.enabled("DM_STABLE_PATH_IDS"):
+    if feature_flags.enabled("LYRA_STABLE_PATH_IDS"):
         # P7 fix 7, additive, one version only: legacy id -> stable id (deep links, cached simulations, retest notes)
         doc["path_id_scheme"] = "stable-source-v1"
         doc["path_id_aliases"] = {r["legacy_id"]: r["id"] for r in sorted(a["records"], key=lambda x: x["id"])
@@ -1019,7 +1019,7 @@ def path_detail(campaign: Dict[str, Any], nodes: List[Dict[str, Any]], edges: Li
     """Detail document (§2.2), or None when the path does not exist."""
     a = _analyse(campaign, nodes, edges, vulns, retest_verdicts)
     r = next((x for x in a["records"] if x["id"] == path_id), None)
-    if r is None and feature_flags.enabled("DM_STABLE_PATH_IDS"):  # P7 fix 7: a legacy id still resolves (one version)
+    if r is None and feature_flags.enabled("LYRA_STABLE_PATH_IDS"):  # P7 fix 7: a legacy id still resolves (one version)
         r = next((x for x in a["records"] if x.get("legacy_id") == path_id and not x.get("legacy_ambiguous")), None)
     if r is None:
         return None
